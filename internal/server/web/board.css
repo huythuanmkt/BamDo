@@ -1,0 +1,519 @@
+/* StatHop-inspired Fixed Page 1 Overview Board */
+.sh-board {
+  --sh-bg: #07090c;
+  --sh-card: #101319;
+  --sh-chip: #1a202c;
+  --sh-line: rgba(255, 255, 255, 0.085);
+  --sh-track: #222836;
+  --sh-ink: #f3f6fc;
+  --sh-muted: #8b95a9;
+  --sh-detail: #c5cedf;
+  --sh-blue: #7dd3fc;
+  --sh-blue-bg: rgba(125, 211, 252, 0.16);
+  --sh-purple: #c084fc;
+  --sh-green: #4ade80;
+  --sh-amber: #fbbf24;
+  --sh-orange: #fb923c;
+  --sh-red: #f87171;
+
+  width: 100%;
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(215px, 34fr) minmax(0, 66fr);
+  gap: 10px;
+  color: var(--sh-ink);
+  font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sh-col {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sh-col-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.sh-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.sh-col-left > .sh-clock { flex: 1.55; }
+.sh-col-left > .sh-weather { flex: 1; }
+.sh-col-left > .sh-pomodoro { flex: 1; }
+.sh-col-right > .sh-computer { flex: 1.5; }
+.sh-col-right > .sh-media { flex: 1; }
+.sh-col-right > .sh-status-strip { flex: 0 0 auto; }
+
+.sh-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 13px;
+  background: var(--sh-card);
+  border: 1px solid var(--sh-line);
+}
+
+.sh-chip-live {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.sh-chip-rec {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.sh-board.single-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sh-card {
+  background: var(--sh-card);
+  border: 1px solid var(--sh-line);
+  border-radius: 16px;
+  padding: clamp(10px, 1.6vmin, 16px) clamp(12px, 1.8vmin, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sh-row, .sh-between {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sh-row { gap: 8px; }
+.sh-between { justify-content: space-between; gap: 8px; }
+
+.sh-mono {
+  font-family: "Google Sans", "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-muted { color: var(--sh-muted); font-size: clamp(11px, 1.55vmin, 13px); }
+.sh-detail-text { color: var(--sh-detail); font-size: clamp(11px, 1.5vmin, 13px); }
+
+.sh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sh-chip);
+  color: var(--sh-detail);
+  font-size: clamp(10px, 1.45vmin, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sh-chip-blue {
+  background: var(--sh-blue-bg);
+  color: var(--sh-blue);
+}
+
+.sh-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+  flex-shrink: 0;
+}
+.sh-dot.ok { background: var(--sh-green); box-shadow: 0 0 8px rgba(74, 222, 128, 0.5); }
+.sh-dot.warn { background: var(--sh-amber); }
+.sh-dot.err { background: var(--sh-red); }
+.sh-dot.blue { background: var(--sh-blue); }
+
+/* --- Clock Card --- */
+.sh-clock-main {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.sh-clock-hm {
+  font-size: clamp(34px, 7.6vmin, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.sh-clock-sec {
+  font-size: clamp(14px, 2.5vmin, 19px);
+  font-weight: 600;
+  color: var(--sh-blue);
+}
+
+.sh-weekday {
+  font-size: clamp(13px, 2.1vmin, 16px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sh-date {
+  font-size: clamp(11px, 1.65vmin, 13px);
+  color: var(--sh-muted);
+  margin-top: 2px;
+}
+
+.sh-cal-icon {
+  color: var(--sh-blue);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sh-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--sh-track);
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.sh-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: var(--sh-blue);
+  transition: width 350ms ease;
+}
+
+/* --- Weather Card --- */
+.sh-weather { cursor: pointer; transition: border-color 140ms; }
+.sh-weather:active { border-color: rgba(125, 211, 252, 0.5); }
+
+.sh-wx-icon {
+  width: clamp(26px, 4.4vmin, 34px);
+  height: clamp(26px, 4.4vmin, 34px);
+  color: var(--sh-amber);
+  flex-shrink: 0;
+}
+
+.sh-wx-temp {
+  font-size: clamp(24px, 4.8vmin, 34px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sh-wx-right {
+  text-align: right;
+  min-width: 0;
+}
+
+.sh-wx-cond {
+  font-size: clamp(12px, 1.85vmin, 14px);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-wx-hl {
+  font-size: clamp(11px, 1.55vmin, 12px);
+  color: var(--sh-muted);
+  margin-top: 2px;
+}
+
+.sh-wx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: clamp(10.5px, 1.5vmin, 12px);
+  color: var(--sh-muted);
+}
+
+.sh-wx-foot b { color: var(--sh-ink); font-weight: 600; }
+
+/* --- Pomodoro Card --- */
+.sh-pomo-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sh-pomo-time {
+  font-size: clamp(24px, 4.8vmin, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.sh-pomo-btn {
+  width: clamp(38px, 6.4vmin, 48px);
+  height: clamp(38px, 6.4vmin, 48px);
+  border-radius: 50%;
+  border: none;
+  background: var(--sh-blue);
+  color: #07090c;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 90ms ease, background-color 140ms;
+}
+
+.sh-pomo-btn:active { transform: scale(0.92); }
+.sh-pomo-btn.running { background: var(--sh-amber); }
+.sh-pomo-btn svg { width: 18px; height: 18px; }
+
+/* --- Computer Card (StatHop 4 Ring Gauges) --- */
+.sh-gauges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.sh-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sh-ring {
+  position: relative;
+  width: clamp(50px, 9.6vmin, 72px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.sh-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sh-ring circle.track {
+  fill: none;
+  stroke: var(--sh-track);
+  stroke-width: 5.5;
+}
+
+.sh-ring circle.fill {
+  fill: none;
+  stroke: var(--ring-color, var(--sh-blue));
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 360ms ease;
+}
+
+.sh-ring-val {
+  position: absolute;
+  font-size: clamp(12px, 2.2vmin, 16px);
+  font-weight: 700;
+}
+
+.sh-gauge-cpu  { --ring-color: var(--sh-blue); }
+.sh-gauge-ram  { --ring-color: var(--sh-purple); }
+.sh-gauge-gpu  { --ring-color: var(--sh-green); }
+.sh-gauge-temp { --ring-color: var(--sh-amber); }
+
+.sh-gauge-name {
+  font-size: clamp(11px, 1.7vmin, 13px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sh-gauge-sub {
+  font-size: clamp(10px, 1.45vmin, 12px);
+  color: var(--sh-muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-pc-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sh-line);
+  align-items: end;
+}
+
+.sh-pc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sh-net-down { color: var(--sh-green); font-weight: 600; font-size: clamp(11px, 1.65vmin, 13px); white-space: nowrap; }
+.sh-net-up   { color: var(--sh-orange); font-weight: 600; font-size: clamp(11px, 1.65vmin, 13px); white-space: nowrap; }
+
+.sh-mic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--sh-line);
+  background: rgba(74, 222, 128, 0.14);
+  color: var(--sh-green);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+}
+.sh-mic-pill.muted {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--sh-red);
+}
+.sh-mic-pill:active { transform: scale(0.94); }
+
+/* --- Media Play Card --- */
+.sh-media-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sh-media-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sh-media-title {
+  font-size: clamp(14px, 2.4vmin, 18px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-media-artist {
+  font-size: clamp(11px, 1.7vmin, 13px);
+  color: var(--sh-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-media-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.sh-mbtn {
+  width: clamp(32px, 5.2vmin, 40px);
+  height: clamp(32px, 5.2vmin, 40px);
+  border-radius: 12px;
+  border: 1px solid var(--sh-line);
+  background: var(--sh-chip);
+  color: var(--sh-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 90ms, background 120ms;
+}
+.sh-mbtn:active { transform: scale(0.92); }
+.sh-mbtn svg { width: 16px; height: 16px; }
+
+.sh-mbtn.primary {
+  width: clamp(38px, 6.2vmin, 46px);
+  height: clamp(38px, 6.2vmin, 46px);
+  border-radius: 50%;
+  background: var(--sh-blue);
+  border-color: transparent;
+  color: #07090c;
+}
+
+.sh-media-vol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sh-line);
+}
+
+.sh-vol-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--sh-track);
+  overflow: hidden;
+}
+
+.sh-vol-bar-fill {
+  height: 100%;
+  width: 50%;
+  border-radius: 99px;
+  background: var(--sh-purple);
+  transition: width 220ms ease;
+}
+
+/* Portrait Phone & Narrow Width Stacking (matches StatHop phone-overview.png) */
+@media (max-width: 720px), (orientation: portrait) {
+  .sh-board {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding-bottom: 10px;
+  }
+  .sh-col-left, .sh-col-right {
+    grid-template-rows: auto;
+  }
+  .sh-card {
+    gap: 10px;
+  }
+  .sh-media-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sh-media-controls {
+    justify-content: center;
+  }
+  .sh-pc-details {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Forced portrait layout when previewing a portrait phone inside wide PC Studio */
+.sh-preview-portrait .sh-board {
+  grid-template-columns: 1fr !important;
+  height: auto !important;
+  padding-bottom: 10px;
+}
+.sh-preview-portrait .sh-col-left,
+.sh-preview-portrait .sh-col-right {
+  grid-template-rows: auto !important;
+}
+.sh-preview-portrait .sh-card {
+  gap: 10px;
+}
+.sh-preview-portrait .sh-media-body {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sh-preview-portrait .sh-media-controls {
+  justify-content: center;
+}
+.sh-preview-portrait .sh-pc-details {
+  grid-template-columns: 1fr 1fr;
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bấm Đỡ — Stream Deck</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/deck.css">
+  <link rel="stylesheet" href="/board.css">
+</head>
+<body>
+  <main id="pair-screen" class="pair-screen" hidden>
+    <section class="pair-card">
+      <div class="pair-brand">
+        <div class="pair-logo">BĐ</div>
+        <div>
+          <h1 id="pair-heading">Kết nối với máy tính</h1>
+          <p id="pair-sub" class="pair-sub">Nhập mã 6 số đang hiển thị trên Bấm Đỡ PC</p>
+        </div>
+      </div>
+      <form id="pair-form" autocomplete="off">
+        <div class="field">
+          <label id="lbl-code" for="pair-code">Mã ghép đôi 6 số</label>
+          <input id="pair-code" class="code-input" type="text" inputmode="numeric" maxlength="7" placeholder="000 000" required>
+        </div>
+        <div class="field">
+          <label id="lbl-name" for="pair-name">Tên thiết bị</label>
+          <input id="pair-name" type="text" maxlength="40" placeholder="iPhone / iPad">
+        </div>
+        <button id="pair-submit" class="btn-primary" type="submit">Kết nối</button>
+        <div id="pair-error" class="pair-error" role="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <main id="deck-shell" class="deck-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="status-pill">
+          <span id="conn-dot" class="dot"></span>
+          <span id="conn-label">Bấm Đỡ</span>
+        </div>
+        <button id="folder-crumb" class="crumb-btn" type="button" hidden>← Quay lại</button>
+      </div>
+    </header>
+
+    <div id="stage-viewport" class="stage-viewport">
+      <section id="board-stage" class="board-stage"></section>
+
+      <section id="grid-stage" class="grid-stage" hidden>
+        <div id="deck-grid" class="deck-grid"></div>
+      </section>
+    </div>
+
+    <nav id="pager" class="pager" aria-label="Pages"></nav>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden native Safari switch used as iOS 17.4+ Taptic Engine haptic fallback -->
+  <input id="ios-haptic-sw" type="checkbox" switch aria-hidden="true" tabindex="-1" style="display:none">
+  <label id="ios-haptic-lbl" for="ios-haptic-sw" aria-hidden="true" style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title">Xác nhận thao tác</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button">Hủy</button>
+        <button id="modal-confirm" class="danger" type="button">Thực hiện</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/tweetnacl-1.0.3/nacl-fast.min.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/board.js"></script>
+  <script src="/screen-awake.js"></script>
+  <script src="/auth.js"></script>
+  <script src="/deck.js"></script>
+</body>
+</html>
